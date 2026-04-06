@@ -1,12 +1,10 @@
 # MCP TDCC
 
-<!-- 發布至 PyPI 後取消註解:
 [![PyPI version](https://img.shields.io/pypi/v/mcp-tdcc)](https://pypi.org/project/mcp-tdcc/)
 [![Python](https://img.shields.io/pypi/pyversions/mcp-tdcc)](https://pypi.org/project/mcp-tdcc/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![MCP](https://img.shields.io/badge/MCP-compatible-blue)](https://modelcontextprotocol.io/)
 [![GitHub stars](https://img.shields.io/github/stars/asgard-ai-platform/mcp-tdcc)](https://github.com/asgard-ai-platform/mcp-tdcc/stargazers)
--->
 
 [TDCC 臺灣集中保管結算所](https://www.tdcc.com.tw/)開放資料 MCP Server — 8 個 AI 可呼叫工具，透過 [Model Context Protocol](https://modelcontextprotocol.io/) 查詢台灣證券集保資料。
 
