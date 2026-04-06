@@ -1,12 +1,21 @@
 # Changelog
 
-## [0.1.0] - 2026-03-30
+## [0.1.0] - 2026-04-06
 
 ### Added
-- Initial MCP server template
-- Pluggable connectors: REST, RSS, Scraper, MQTT, GraphQL
-- Pluggable auth modules: Bearer, API Key, OAuth 2.0, No Auth
-- Sample tools with @mcp.tool() decorator pattern
-- E2E test runner
-- Connection validation script
-- Claude Code integration (.mcp.json, CLAUDE.md)
+- 8 MCP tools for TDCC OpenData:
+  - `get_securities_info` — Securities basic data query
+  - `get_shareholding_distribution` — Shareholding distribution by tier
+  - `get_stock_monthly_changes` — Monthly custody change analysis
+  - `get_stock_weekly_balance` — Weekly custody balance
+  - `get_director_shareholding` — Director/supervisor custody data
+  - `get_offshore_fund_nav` — Offshore fund NAV query
+  - `get_evoting_info` — Shareholder e-voting information
+  - `get_tdcc_opendata` — Generic query for all 100+ endpoints
+- REST connector with BOM stripping and retry
+- No-auth module for public API
+- 100+ TDCC endpoint mappings in config
+- Connection test script
+- 12 E2E tests (including 2330/TSMC scenario)
+- GitHub Actions publish workflow for PyPI
+- English and Traditional Chinese README

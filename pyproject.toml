@@ -1,41 +1,48 @@
 [build-system]
 requires = ["setuptools>=68.0"]
-build-backend = "setuptools.backends._legacy:_Backend"
+build-backend = "setuptools.build_meta"
 
 [project]
-# TODO: Replace {service} with your service name (e.g., "mcp-ecpay")
-name = "mcp-{service}"
+name = "mcp-tdcc"
 version = "0.1.0"
-description = "MCP Server for {Service Name} — AI-callable tools via Model Context Protocol"
+description = "MCP Server for TDCC (Taiwan Depository & Clearing Corporation) — AI-callable tools for Taiwan securities custody open data via Model Context Protocol"
 readme = "README.md"
 license = {text = "MIT"}
 requires-python = ">=3.10"
 authors = [
     {name = "Asgard AI Platform", email = "dev@asgard.ai"},
 ]
+keywords = [
+    "mcp", "mcp-server", "tdcc", "taiwan", "securities",
+    "stock", "fund", "bond", "open-data", "ai-tools",
+    "model-context-protocol", "custody", "depository",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Financial and Insurance Industry",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Office/Business :: Financial",
+    "Topic :: Software Development :: Libraries",
+]
 
-# Base dependencies (always required)
 dependencies = [
     "requests>=2.31.0",
     "mcp>=1.0.0",
 ]
 
-# ---------------------------------------------------------------------------
-# Connector-specific dependencies — uncomment what you need:
-# ---------------------------------------------------------------------------
-# RSS connector:
-#   "feedparser>=6.0.0",
-#
-# Scraper connector:
-#   "beautifulsoup4>=4.12.0",
-#
-# MQTT connector:
-#   "paho-mqtt>=2.0.0",
-# ---------------------------------------------------------------------------
+[project.urls]
+Homepage = "https://github.com/asgard-ai-platform/mcp-tdcc"
+Repository = "https://github.com/asgard-ai-platform/mcp-tdcc"
+Issues = "https://github.com/asgard-ai-platform/mcp-tdcc/issues"
 
 [project.scripts]
-# TODO: Replace {service} with your service name
-mcp-service = "mcp_server:main"
+mcp-tdcc = "mcp_server:main"
 
 [tool.setuptools]
 py-modules = ["mcp_server", "app"]

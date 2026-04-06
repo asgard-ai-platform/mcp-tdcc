@@ -1,110 +1,172 @@
-# MCP Server 範本
+# MCP TDCC
 
-建構 [Model Context Protocol (MCP)](https://modelcontextprotocol.io/) 伺服器的可重用範本，將 AI 可呼叫的工具暴露給 AI 客戶端。[Asgard AI Platform](https://github.com/asgard-ai-platform) 開源生態系的一部分。
+<!-- 發布至 PyPI 後取消註解:
+[![PyPI version](https://img.shields.io/pypi/v/mcp-tdcc)](https://pypi.org/project/mcp-tdcc/)
+[![Python](https://img.shields.io/pypi/pyversions/mcp-tdcc)](https://pypi.org/project/mcp-tdcc/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![MCP](https://img.shields.io/badge/MCP-compatible-blue)](https://modelcontextprotocol.io/)
+[![GitHub stars](https://img.shields.io/github/stars/asgard-ai-platform/mcp-tdcc)](https://github.com/asgard-ai-platform/mcp-tdcc/stargazers)
+-->
+
+[TDCC 臺灣集中保管結算所](https://www.tdcc.com.tw/)開放資料 MCP Server — 8 個 AI 可呼叫工具，透過 [Model Context Protocol](https://modelcontextprotocol.io/) 查詢台灣證券集保資料。
 
 [English](README.md)
 
+## 概述
+
+透過 AI 查詢台灣中央證券存託的開放資料。可存取股權分散表、個股集保異動、境外基金淨值、電子投票資訊及 100+ 個資料集 — 全部透過自然語言對話操作。
+
+**不需要 API 金鑰** — TDCC 開放資料是免費公開 API。
+
 ## 功能特色
 
-- **stdio JSON-RPC 2.0** — 標準 MCP 傳輸協定
-- **`@mcp.tool()` 裝飾器** — Pydantic 型別化工具註冊
-- **可插拔連接器** — REST、RSS、Scraper、MQTT、GraphQL
-- **可插拔認證** — Bearer Token、API Key、OAuth 2.0、無認證
-- **E2E 測試** — 即時 API 測試執行器
-- **Claude Code 整合** — `.mcp.json` 自動發現 + `CLAUDE.md`
+- **8 個專用工具** — 證券基本資料、股權分散表、月/週集保異動、董監持股、境外基金淨值、電子投票，加上通用查詢涵蓋全部 100+ 端點
+- **客戶端篩選** — 依證券代號、名稱、市場類型搜尋
+- **BOM 處理** — 自動移除 API 回應中的 BOM 字元
+- **自動重試** — 暫時性錯誤自動退避重試
+- **零設定** — 不需要 API 金鑰，安裝即可使用
 
-## 如何使用此範本
+## 安裝
 
-1. 在 GitHub 上點擊 **「Use this template」**（或 Fork 此 Repo）
-2. 重新命名為 `mcp-{你的服務}` （例如 `mcp-ecpay`）
-3. **選擇連接器** — 保留 `connectors/` 中需要的，刪除其餘
-4. **選擇認證** — 保留 `auth/` 中需要的，刪除其餘
-5. **設定** — 更新 `config/settings.py` 的 API 端點
-6. **建構工具** — 用你的實際工具替換 `tools/sample_tools.py`
-7. **更新元資料** — `pyproject.toml`、`.mcp.json`、`.env.example`、README
-
-## 快速開始
+### 從 PyPI 安裝
 
 ```bash
-# 環境設定
+pip install mcp-tdcc
+```
+
+### 從原始碼安裝
+
+```bash
+git clone https://github.com/asgard-ai-platform/mcp-tdcc.git
+cd mcp-tdcc
 uv venv && source .venv/bin/activate
 uv pip install -e .
-
-# 設定認證
-cp .env.example .env
-# 編輯 .env 填入你的 API 認證資訊
-
-# 測試連線
-python scripts/auth/test_connection.py
-
-# 啟動伺服器
-python mcp_server.py
 ```
 
-## 專案結構
+## 設定
 
-```
-mcp-{service}/
-├── app.py                  # MCPServer 單例
-├── mcp_server.py           # 入口（stdio 傳輸）
-├── config/settings.py      # API 端點、URL 建構、認證委派
-├── connectors/             # 資料來源連接器（選一個）
-│   ├── rest_client.py      #   HTTP REST（含重試＋分頁）
-│   ├── rss_client.py       #   RSS/Atom 訂閱解析
-│   ├── scraper_client.py   #   網頁爬取（BeautifulSoup）
-│   ├── mqtt_client.py      #   MQTT（IoT / 工業）
-│   └── graphql_client.py   #   GraphQL（Relay 分頁）
-├── auth/                   # 認證模組（選一個）
-│   ├── bearer.py           #   Bearer Token
-│   ├── api_key.py          #   API Key（Header 或 Query Param）
-│   ├── oauth2.py           #   OAuth 2.0 客戶端憑證
-│   └── none.py             #   無認證（公開 API）
-├── tools/                  # 你的 MCP 工具
-│   └── sample_tools.py     #   範例工具（請替換）
-├── tests/test_all_tools.py # E2E 測試執行器
-└── scripts/auth/test_connection.py
+不需要環境變數。TDCC 開放資料是公開 API。
+
+### Claude Desktop
+
+加入 `~/Library/Application Support/Claude/claude_desktop_config.json`:
+
+```json
+{
+  "mcpServers": {
+    "tdcc": {
+      "command": "mcp-tdcc"
+    }
+  }
+}
 ```
 
-## 連接器
+### Claude Code
 
-| 連接器 | 用途 | 額外依賴 |
-|--------|------|----------|
-| `rest_client.py` | REST API（大多數服務） | 無（使用 `requests`） |
-| `rss_client.py` | RSS/Atom 訂閱（新聞、部落格） | `feedparser` |
-| `scraper_client.py` | 網頁爬取（論壇、公開頁面） | `beautifulsoup4` |
-| `mqtt_client.py` | IoT / 工業（MQTT Broker） | `paho-mqtt` |
-| `graphql_client.py` | GraphQL API（Meta 等） | 無（使用 `requests`） |
+專案目錄中的 `.mcp.json` 會自動被偵測。
 
-## 認證模組
+或直接執行：
 
-| 模組 | 模式 | 環境變數 |
+```bash
+claude mcp add tdcc -- python mcp_server.py
+```
+
+## 使用範例
+
+### 「我想知道 2330 台積電最近的狀態」
+
+> **你：** 幫我查一下 2330 台積電最近的集保狀態
+
+**AI 呼叫：**
+
+```
+get_securities_info(stock_code="2330")
+get_shareholding_distribution(stock_code="2330")
+get_stock_monthly_changes(stock_code="2330")
+get_stock_weekly_balance(stock_code="2330")
+```
+
+**結果：** 回傳台積電基本資料、17 級距股權分散表（散戶 vs 法人）、月度集保異動分析、週餘額趨勢。
+
+### 「台積電的股權分散表」
+
+> **你：** 台積電的股權分散表，散戶跟大戶各佔多少？
+
+**AI 呼叫：**
+
+```
+get_shareholding_distribution(stock_code="2330")
+```
+
+**結果：** `SUCCESS` — 17 個級距，從 1-999 股到 800,001 股以上，含各級距股東人數與持股比例。
+
+### 「查 ETF 保管資料」
+
+> **你：** 最近 ETF 保管狀況怎樣？0050 的集保戶數有多少？
+
+**AI 呼叫：**
+
+```
+get_tdcc_opendata(endpoint_id="2-41", filter_field="證券代號", filter_value="0050")
+```
+
+**結果：** `SUCCESS` — ETF 月分析表，含月底保管單位數、增減數額、發行單位數、集保戶數。
+
+### 「現在 TAIBIR 利率是多少？」
+
+> **你：** 現在 TAIBIR 利率是多少？
+
+**AI 呼叫：**
+
+```
+get_tdcc_opendata(endpoint_id="2-19", limit=5)
+```
+
+**結果：** `SUCCESS` — TAIBIR 歷史定盤利率，涵蓋 10 天期至 365 天期。
+
+## 工具參考
+
+| 工具 | 說明 | 主要參數 |
 |------|------|----------|
-| `bearer.py` | `Authorization: Bearer <token>` | `SERVICE_API_TOKEN` |
-| `api_key.py` | Header 或 Query Param | `SERVICE_API_KEY` |
-| `oauth2.py` | 客戶端憑證 + 自動刷新 | `SERVICE_CLIENT_ID`、`SERVICE_CLIENT_SECRET` |
-| `none.py` | 無認證 | （無） |
+| `get_securities_info` | 證券基本資料查詢 | `stock_code`, `stock_name`, `market` |
+| `get_shareholding_distribution` | 股權分散表查詢 | `stock_code` |
+| `get_stock_monthly_changes` | 個別股票異動月分析 | `stock_code`, `market` |
+| `get_stock_weekly_balance` | 保管有價證券週餘額 | `stock_code`, `market` |
+| `get_director_shareholding` | 董監分戶保管查詢 | `stock_code` |
+| `get_offshore_fund_nav` | 境外基金淨值查詢 | `fund_code`, `fund_name` |
+| `get_evoting_info` | 股東電子投票查詢 | `stock_code`, `meeting_type` |
+| `get_tdcc_opendata` | 通用開放資料查詢 | `endpoint_id`, `filter_field`, `filter_value`, `limit` |
 
-## 新增工具
+## 資料來源
 
-```python
-from app import mcp
-from pydantic import Field
-from connectors.rest_client import api_get
+所有資料來自 [TDCC 開放資料 API](https://openapi-t.tdcc.com.tw/swagger-ui/index.html)：
 
-@mcp.tool()
-def get_order(
-    order_id: str = Field(description="要查詢的訂單 ID"),
-) -> dict:
-    """取得特定訂單的詳細資訊。"""
-    return api_get("order_detail", path_params={"order_id": order_id})
+- **100+ 個端點** 涵蓋證券、債券、基金、結構型商品、期信、電子投票
+- **每日更新** 由臺灣集中保管結算所維護
+- **免費公開** — 不需要註冊或 API 金鑰
+
+## 架構
+
+```
+stdio (JSON-RPC 2.0)
+  → mcp_server.py (入口)
+    → app.py (FastMCP 單例)
+      → tools/tdcc_tools.py (@mcp.tool() — 8 個工具 + 客戶端篩選)
+        → connectors/rest_client.py (GET 請求 + BOM 移除 + 重試)
+          → auth/none.py (無認證)
+            → config/settings.py (100+ 端點路徑)
 ```
 
 ## 測試
 
 ```bash
-python scripts/auth/test_connection.py   # 驗證認證資訊
-python tests/test_all_tools.py           # 執行所有工具 E2E 測試
+python scripts/auth/test_connection.py   # 驗證 API 連線
+python tests/test_all_tools.py           # 執行 12 個 E2E 測試
 ```
+
+## 貢獻
+
+詳見 [CONTRIBUTING.md](CONTRIBUTING.md)。
 
 ## 授權
 
@@ -112,4 +174,4 @@ MIT License — 詳見 [LICENSE](LICENSE)。
 
 ## Asgard 生態系
 
-此範本驅動 63+ 個 MCP 伺服器，連接 AI 至電商、金融、政府開放資料、IoT、社群媒體等真實世界服務。查看完整 [Asgard AI Platform](https://github.com/asgard-ai-platform)。
+使用 [Asgard MCP Template](https://github.com/asgard-ai-platform/mcp-template) 建置。查看完整 [Asgard AI Platform](https://github.com/asgard-ai-platform) 生態系（63+ MCP 伺服器）。
