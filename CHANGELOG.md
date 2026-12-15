@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.1.1] - 2026-12-15
+
+### Fixed
+- Cap the `mcp` dependency below 2.0. mcp 2.x removed `mcp.server.fastmcp`, so fresh installs that resolved mcp 2.x failed at startup.
+
 ## [0.1.0] - 2026-04-06
 
 ### Added
