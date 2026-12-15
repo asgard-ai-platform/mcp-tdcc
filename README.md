@@ -47,10 +47,10 @@ No environment variables required. TDCC OpenData is a public API.
 
 The `.mcp.json` file is auto-discovered when you open the project directory.
 
-Or run directly:
+Or, after installing, register the server with the Claude CLI:
 
 ```bash
-claude mcp add tdcc -- python mcp_server.py
+claude mcp add --transport stdio tdcc -- mcp-tdcc
 ```
 
 ### Use with Claude Desktop
