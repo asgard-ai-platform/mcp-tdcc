@@ -24,15 +24,15 @@
 - **自動重試** — 暫時性錯誤自動退避重試
 - **零設定** — 不需要 API 金鑰，安裝即可使用
 
-## 安裝
+## 快速開始
 
-### 從 PyPI 安裝
+### 安裝
 
 ```bash
 pip install mcp-tdcc
 ```
 
-### 從原始碼安裝
+從原始碼安裝：
 
 ```bash
 git clone https://github.com/asgard-ai-platform/mcp-tdcc.git
@@ -41,13 +41,21 @@ uv venv && source .venv/bin/activate
 uv pip install -e .
 ```
 
-## 設定
-
 不需要環境變數。TDCC 開放資料是公開 API。
 
-### Claude Desktop
+### 搭配 Claude Code 使用
 
-加入 `~/Library/Application Support/Claude/claude_desktop_config.json`:
+專案目錄中的 `.mcp.json` 會自動被偵測。
+
+或在安裝後，以 Claude CLI 註冊 server：
+
+```bash
+claude mcp add --transport stdio tdcc -- mcp-tdcc
+```
+
+### 搭配 Claude Desktop 使用
+
+加入 `~/Library/Application Support/Claude/claude_desktop_config.json`：
 
 ```json
 {
@@ -59,14 +67,18 @@ uv pip install -e .
 }
 ```
 
-### Claude Code
+### Cursor
 
-專案目錄中的 `.mcp.json` 會自動被偵測。
+加入 `.cursor/mcp.json`：
 
-或直接執行：
-
-```bash
-claude mcp add tdcc -- python mcp_server.py
+```json
+{
+  "mcpServers": {
+    "tdcc": {
+      "command": "mcp-tdcc"
+    }
+  }
+}
 ```
 
 ## 使用範例
@@ -122,7 +134,7 @@ get_tdcc_opendata(endpoint_id="2-19", limit=5)
 
 **結果：** `SUCCESS` — TAIBIR 歷史定盤利率，涵蓋 10 天期至 365 天期。
 
-## 工具參考
+## 工具（8）
 
 | 工具 | 說明 | 主要參數 |
 |------|------|----------|
