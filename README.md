@@ -1,24 +1,22 @@
 # MCP TDCC
 
 [![PyPI version](https://img.shields.io/pypi/v/mcp-tdcc)](https://pypi.org/project/mcp-tdcc/)
-[![Python](https://img.shields.io/pypi/pyversions/mcp-tdcc)](https://pypi.org/project/mcp-tdcc/)
+[![Python versions](https://img.shields.io/pypi/pyversions/mcp-tdcc)](https://pypi.org/project/mcp-tdcc/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![MCP](https://img.shields.io/badge/MCP-compatible-blue)](https://modelcontextprotocol.io/)
 [![GitHub stars](https://img.shields.io/github/stars/asgard-ai-platform/mcp-tdcc)](https://github.com/asgard-ai-platform/mcp-tdcc/stargazers)
 [![GitHub issues](https://img.shields.io/github/issues/asgard-ai-platform/mcp-tdcc)](https://github.com/asgard-ai-platform/mcp-tdcc/issues)
 [![GitHub last commit](https://img.shields.io/github/last-commit/asgard-ai-platform/mcp-tdcc)](https://github.com/asgard-ai-platform/mcp-tdcc/commits/main)
-
-MCP Server for [TDCC (Taiwan Depository & Clearing Corporation)](https://www.tdcc.com.tw/) OpenData — 8 AI-callable tools for Taiwan securities custody data via [Model Context Protocol](https://modelcontextprotocol.io/).
+[![MCP](https://img.shields.io/badge/MCP-compatible-blue)](https://modelcontextprotocol.io/)
 
 [繁體中文](README.zh-TW.md)
 
-## Overview
+MCP Server for [TDCC (Taiwan Depository & Clearing Corporation)](https://www.tdcc.com.tw/) OpenData — 8 AI-callable tools for Taiwan securities custody data via [Model Context Protocol](https://modelcontextprotocol.io/).
+
+## What This Does
 
 Query Taiwan's central securities depository open data through AI. Access shareholding distribution, stock custody changes, offshore fund NAVs, e-voting information, and 100+ more datasets — all through natural language conversation.
 
 **No API key required** — TDCC OpenData is a free public API.
-
-## Features
 
 - **8 specialized tools** — Stock info, shareholding tiers, monthly/weekly custody changes, director holdings, offshore fund NAVs, e-voting, plus a generic query for all 100+ endpoints
 - **Client-side filtering** — Search by stock code, name, market type
@@ -26,15 +24,15 @@ Query Taiwan's central securities depository open data through AI. Access shareh
 - **Retry with backoff** — Automatic retry for transient errors
 - **Zero configuration** — No API keys, no credentials, just install and use
 
-## Installation
+## Quick Start
 
-### From PyPI
+### Install
 
 ```bash
 pip install mcp-tdcc
 ```
 
-### From source
+From source:
 
 ```bash
 git clone https://github.com/asgard-ai-platform/mcp-tdcc.git
@@ -43,11 +41,19 @@ uv venv && source .venv/bin/activate
 uv pip install -e .
 ```
 
-## Configuration
-
 No environment variables required. TDCC OpenData is a public API.
 
-### Claude Desktop
+### Use with Claude Code
+
+The `.mcp.json` file is auto-discovered when you open the project directory.
+
+Or run directly:
+
+```bash
+claude mcp add tdcc -- python mcp_server.py
+```
+
+### Use with Claude Desktop
 
 Add to `~/Library/Application Support/Claude/claude_desktop_config.json`:
 
@@ -59,16 +65,6 @@ Add to `~/Library/Application Support/Claude/claude_desktop_config.json`:
     }
   }
 }
-```
-
-### Claude Code
-
-The `.mcp.json` file is auto-discovered when you open the project directory.
-
-Or run directly:
-
-```bash
-claude mcp add tdcc -- python mcp_server.py
 ```
 
 ### Cursor
@@ -84,6 +80,19 @@ Add to `.cursor/mcp.json`:
   }
 }
 ```
+
+## Tools (8)
+
+| Tool | Description | Key Parameters |
+|------|-------------|----------------|
+| `get_securities_info` | Securities basic data (證券基本資料) | `stock_code`, `stock_name`, `market` |
+| `get_shareholding_distribution` | Shareholding distribution by tier (股權分散表) | `stock_code` |
+| `get_stock_monthly_changes` | Monthly custody change analysis (月分析表) | `stock_code`, `market` |
+| `get_stock_weekly_balance` | Weekly custody balance (週餘額表) | `stock_code`, `market` |
+| `get_director_shareholding` | Director/supervisor custody (董監持股) | `stock_code` |
+| `get_offshore_fund_nav` | Offshore fund NAV (境外基金淨值) | `fund_code`, `fund_name` |
+| `get_evoting_info` | Shareholder e-voting (股東e票通) | `stock_code`, `meeting_type` |
+| `get_tdcc_opendata` | Generic query for any endpoint | `endpoint_id`, `filter_field`, `filter_value`, `limit` |
 
 ## Usage Examples
 
@@ -161,19 +170,6 @@ get_evoting_info(stock_code="2330", meeting_type="annual")
 ```
 
 **Result:** Returns e-voting period and shareholder meeting date for TSMC.
-
-## Tools Reference
-
-| Tool | Description | Key Parameters |
-|------|-------------|----------------|
-| `get_securities_info` | Securities basic data (證券基本資料) | `stock_code`, `stock_name`, `market` |
-| `get_shareholding_distribution` | Shareholding distribution by tier (股權分散表) | `stock_code` |
-| `get_stock_monthly_changes` | Monthly custody change analysis (月分析表) | `stock_code`, `market` |
-| `get_stock_weekly_balance` | Weekly custody balance (週餘額表) | `stock_code`, `market` |
-| `get_director_shareholding` | Director/supervisor custody (董監持股) | `stock_code` |
-| `get_offshore_fund_nav` | Offshore fund NAV (境外基金淨值) | `fund_code`, `fund_name` |
-| `get_evoting_info` | Shareholder e-voting (股東e票通) | `stock_code`, `meeting_type` |
-| `get_tdcc_opendata` | Generic query for any endpoint | `endpoint_id`, `filter_field`, `filter_value`, `limit` |
 
 ## Data Source
 
