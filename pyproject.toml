@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "mcp-tdcc"
-version = "0.1.0"
+version = "0.1.1"
 description = "MCP Server for TDCC (Taiwan Depository & Clearing Corporation) — AI-callable tools for Taiwan securities custody open data via Model Context Protocol"
 readme = "README.md"
 license = {text = "MIT"}
@@ -33,7 +33,7 @@ classifiers = [
 
 dependencies = [
     "requests>=2.31.0",
-    "mcp>=1.0.0",
+    "mcp>=1.0.0,<2",
 ]
 
 [project.urls]
